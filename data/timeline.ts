@@ -11,7 +11,7 @@ export const TIMELINE_ROLES: TimelineRole[] = [
     title: "Lead Designer & Frontend Engineer",
     org: "OneWell Health Care · Active in 12 US States (Hybrid / Remote)",
     summary:
-      "Built OneWell Core from scratch, covering branding, layout, typography, custom iconography, APCA design tokens, Next.js 15 / React 19 UI architecture, and developer & AI-agent guidelines. Led the full C2S / PAHM renewal (latency & Lighthouse audits plus nursing, onboarding, talent, service coordination, scheduling, and HR), served as Lead Designer on Luwian (AI banking), designed Dioscorium (Web, iOS & Android clinical AI under SaMD / IEC 62366-1), and shaped OneWell Mobile (iOS, watchOS, Android) and OneWell Web.",
+      "Built OneWell Core from scratch, covering branding, layout, typography, custom iconography, APCA design tokens, Next.js 15 / React 19 UI architecture, and developer & AI-agent guidelines. Led the full C2S / PAHM renewal (latency & Lighthouse audits plus nursing, onboarding, talent, service coordination, scheduling, and HR), served as Lead Designer on Luwian (AI banking), took full design & frontend ownership of Dioscorium Web (dioscorium.ai — real-time Three.js, GSAP & Lenis 3D WebGL experience) alongside the Dioscorium clinical AI suite (Web, iOS & Android under SaMD / IEC 62366-1), and shaped OneWell Mobile (iOS, watchOS, Android) and OneWell Web.",
   },
   {
     period: "Nov 2022 - Jul 2025",
@@ -60,6 +60,8 @@ export const CRAFT_GROUPS = [
       "React 19",
       "Next.js App Router",
       "Tailwind CSS",
+      "Three.js / WebGL",
+      "GSAP & Lenis",
       "Motion (Framer Motion)",
       "SCSS / BEM",
       "WAI-ARIA",

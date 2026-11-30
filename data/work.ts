@@ -12,6 +12,8 @@ export interface ShippedProject {
   period: string;
   scale: string;
   platforms: string[];
+  liveUrl?: string;
+  liveUrlLabel?: string;
   hipaaNotice?: string;
   previewKind:
     | "onewell-core"
@@ -113,43 +115,52 @@ export const SHIPPED_PROJECTS: ShippedProject[] = [
   {
     slug: "dioscorium",
     number: "03",
-    title: "Dioscorium: Clinical AI Across Web, iOS & Android",
+    title: "Dioscorium: 3D WebGL Flagship & Clinical AI Suite",
     shortTitle: "Dioscorium",
     tagline:
-      "Mobile (iOS & Android) and web UI architecture for a 10-module cardiology AI suite under SaMD / IEC 62366-1 usability constraints, featuring a luminance-pinned APCA 0.98G color system.",
-    discipline: "design",
-    role: "Lead UI/UX Designer",
+      "Full design and frontend engineering ownership of Dioscorium Web (a real-time Three.js, GSAP & Lenis 3D WebGL experience morphing 6,200 instanced spheres from Tree of Medicine to beating heart) alongside the 10-module cardiology AI suite across Web, iOS & Android.",
+    discipline: "engineering",
+    role: "Lead Designer & Frontend Engineer",
     organization: "Dioscorium (OneWell Ecosystem)",
     period: "2026",
-    scale: "10 Clinical Modules · iOS, Android & Web",
-    platforms: ["iOS", "Android", "Web", "SaMD / IEC 62366-1", "APCA 0.98G"],
+    scale: "Full Web Ownership · 10 Clinical Modules (Web, iOS & Android)",
+    platforms: [
+      "Three.js / WebGL",
+      "GSAP & Lenis",
+      "React 19",
+      "iOS & Android",
+      "SaMD / IEC 62366-1",
+      "APCA 0.98G",
+    ],
+    liveUrl: "https://www.dioscorium.ai",
+    liveUrlLabel: "dioscorium.ai",
     hipaaNotice:
-      "The interactive clinical cockpit below is a reimagined design-system reconstruction using 100% synthetic cardiology telemetry; zero proprietary production screens or real patient PHI are displayed.",
+      "The live website link opens Dioscorium's public flagship experience (dioscorium.ai). The interactive clinical cockpit below is a design-system reconstruction using 100% synthetic cardiology telemetry with zero real patient PHI.",
     previewKind: "dioscorium",
     summaryMetrics: [
-      { label: "Clinical Surfaces", value: "10 Modules" },
-      { label: "APCA Target", value: "Lc 77 - 87" },
-      { label: "Regulatory Context", value: "SaMD / IEC 62366-1" },
+      { label: "Ownership", value: "Full Web + Clinical UI" },
+      { label: "3D WebGL Morph", value: "6,200 Instanced Spheres" },
+      { label: "Clinical System", value: "10 Modules · APCA Lc 77-87" },
     ],
     brief:
-      "Cardiologists navigating ten specialized AI modules (ESC AI, Cardio Risk, Med AI, Lab AI, Hypertension, Symptomatic, Preoperative, Echo AI, ECG AI, Dashboard) cannot afford consumer-app visual noise, SaaS marketing banners eating prime clinical space, or low-contrast dark surfaces. The live workstation above presents an unconstrained re-architecture of the clinical interface grounded in SaMD / IEC 62366-1 usability engineering and APCA 0.98G color science.",
+      "Took end-to-end design and engineering responsibility for Dioscorium Web (dioscorium.ai)—transforming Dioscorium's botanical Tree of Medicine metaphor into a scroll-choreographed 3D WebGL web experience—while architecting the 10-module clinical cardiology AI suite and cherry-pickable design system (ESC AI, Cardio Risk, Med AI, Lab AI, Hypertension, Symptomatic, Preoperative, Echo AI, ECG AI, Dashboard) under SaMD / IEC 62366-1 usability discipline.",
     researchAndTelemetry: [
-      "Audited clinical workspace ergonomics under bright exam-room and dimmed cath-lab viewing conditions—identifying how decorative SaaS hero banners, duplicated rainbow launcher cards, and muddy mid-gray dark surfaces increase cognitive load and alarm fatigue.",
-      "Evaluated color-coded navigation drawers where semi-transparent white tints degrade luminance contrast and where >Lc 90 triggers dark-room halation bloom.",
-      "Mapped multi-organization tenancy, ESC guideline evidence traceability, and explicit human-in-the-loop sign-off points so AI recommendations stay transparent and auditable.",
+      "Studied how to bridge Dioscorium's botanical heritage with clinical precision without muddy mid-morph colors or motion sickness—routing transitions through Quadratic Bezier color curves (#224D1B evergreen -> #D79952 champagne gold -> #B01717 arterial crimson), full prefers-reduced-motion support, and IntersectionObserver off-screen WebGL pausing.",
+      "Audited clinical workspace ergonomics under bright exam-room and dimmed cath-lab viewing conditions—identifying how decorative SaaS banners, duplicated launcher cards, and mid-gray dark surfaces increase cognitive load and alarm fatigue.",
+      "Engineered WCAG-compliant reversible keyboard Tab sequencing across sticky scroll stages (zero keyboard traps, zero positive tabIndex) and mapped ESC/ACC/AHA/JACC evidence traceability with explicit human-in-the-loop sign-off points.",
     ],
     systemAndCraft: [
-      "Designed Dioscorium natively for iOS, Android, and clinical web under SaMD / IEC 62366-1 discipline—then re-architected the showcase above into a telemetry-first cockpit (try switching Exam Room / Cath Lab lighting and APCA Rail / Quiet Rail alarm-fatigue mode live).",
-      "Engineered a parametric per-theme color token rule (pinned luminance constants Y ~ 0.84 and Y ~ 0.70 plus a per-module hue parameter) instead of ten fragile hand-picked palettes.",
-      "Verified every module's inactive and active text pairs with APCA 0.98G (Lc 78.6-87.3 inactive; Lc ~77 active at 15px/700) and WCAG 2.x AAA/AA cross-checks, while reserving saturated semantic color strictly for clinical thresholds.",
+      "Owned Dioscorium Web end-to-end in React 19, TypeScript, Vite, Three.js, GSAP ScrollTrigger, Lenis, and Tailwind CSS v4: 6,200 studio-lit instanced spheres (RoomEnvironment PMREM) morphing across three live states—Murray's-Law fractal botanical tree -> hollow coronary arteries with 68 BPM systolic blood-cell circulation -> beating 3D anatomical heart.",
+      "Crafted editorial scroll choreography including a concentric dual-ring iris-wipe preloader, adaptive frosted-glass header with per-section theme switching, sticky stacked 5-module Platform deck with organic 3-lobe SVG chamber masks and depth-of-field recession, compact blurred HelixProgressBar pill, inverted-T keyboard steppers, and magnetic vessel-branch fields.",
+      "Engineered a parametric per-theme APCA 0.98G color token system (pinned luminance constants Y ~ 0.84 and Y ~ 0.70 plus per-module hue, Lc 78.6-87.3 inactive / Lc ~77 active) and native clinical UI patterns spanning iOS, Android, and multi-tenant web.",
     ],
     outcomes: [
-      "Guaranteed contrast by construction across all 10 clinical surfaces—new modules inherit verified accessibility automatically from a single hue parameter.",
-      "Replaced decorative launcher clutter with immediate synthetic telemetry (Lead II ECG strip, 14-day BP trend, ESC evidence citations) and explicit clinician sign-off controls.",
-      "Delivered consistent multi-platform UX patterns spanning iOS, Android, and multi-tenant clinical web without leaking proprietary production artifacts.",
+      "Assumed full responsibility for Dioscorium Web, delivering a production-ready real-time 3D WebGL editorial flagship (dioscorium.ai) with deterministic scroll damping, WCAG keyboard flow, and mobile-safe viewport choreography.",
+      "Guaranteed contrast by construction across all 10 clinical cardiology modules—new surfaces inherit verified APCA 0.98G and WCAG 2.x AA/AAA legibility from a single hue parameter.",
+      "Unified flagship storytelling, clinical design-system primitives, and synthetic telemetry patterns across Web, iOS, and Android.",
     ],
     galleryNote:
-      "The live interactive clinical cockpit above runs purely on synthetic cardiology data and verified APCA 0.98G tokens.",
+      "Visit dioscorium.ai for the flagship web experience; the live clinical cockpit above runs purely on synthetic cardiology data and verified APCA 0.98G tokens.",
   },
   {
     slug: "luwian",

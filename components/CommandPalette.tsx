@@ -77,7 +77,20 @@ export function CommandPalette() {
       { id: "sec-exp", group: "Jump to Section", label: "Experience & Contact", hint: "#experience", keywords: "resume timeline education", run: () => { setCmdOpen(false); router.push("/#experience"); } },
     ];
 
+    const liveSiteCmds: PaletteCommand[] = SHIPPED_PROJECTS.filter((p) => p.liveUrl).map((p) => ({
+      id: `live-${p.slug}`,
+      group: "Actions",
+      label: `Open ${p.shortTitle} Live (${p.liveUrlLabel ?? p.liveUrl})`,
+      hint: "External ↗",
+      keywords: `${p.shortTitle} live website url ${p.liveUrlLabel ?? ""} threejs webgl`,
+      run: () => {
+        setCmdOpen(false);
+        window.open(p.liveUrl, "_blank", "noopener,noreferrer");
+      },
+    }));
+
     const actionCmds: PaletteCommand[] = [
+      ...liveSiteCmds,
       {
         id: "act-copy",
         group: "Actions",

@@ -45,9 +45,23 @@ export default async function CaseStudyPage({
             <TopUtilityBar />
 
             <div className="case-back-row">
-              <Link href="/#work" className="pill-btn" style={{ padding: "0.3rem 0.78rem" }}>
-                ← Back to shipped work
-              </Link>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap" }}>
+                <Link href="/#work" className="pill-btn" style={{ padding: "0.3rem 0.78rem" }}>
+                  ← Back to shipped work
+                </Link>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pill-btn pill-btn-primary"
+                    style={{ padding: "0.3rem 0.85rem" }}
+                  >
+                    Visit {project.liveUrlLabel ?? "live site"}{" "}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
               <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap" }}>
                 <span className="tag" data-d={project.discipline}>
                   {project.discipline}
@@ -211,9 +225,22 @@ export default async function CaseStudyPage({
           <Link href="/#work" className="pill-btn">
             ← All shipped work
           </Link>
-          <Link href={`/work/${nextProject.slug}`} className="pill-btn">
-            Next project: {nextProject.shortTitle} →
-          </Link>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", flexWrap: "wrap" }}>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="pill-btn pill-btn-primary"
+              >
+                Visit {project.liveUrlLabel ?? "live site"}{" "}
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            <Link href={`/work/${nextProject.slug}`} className="pill-btn">
+              Next project: {nextProject.shortTitle} →
+            </Link>
+          </div>
         </nav>
       </div>
     </main>

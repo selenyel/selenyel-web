@@ -1049,6 +1049,7 @@ html[data-theme="contrast"] .hero-portrait {
 }
 
 .bento-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
@@ -1065,6 +1066,41 @@ html[data-theme="contrast"] .hero-portrait {
   border-color: var(--ink);
   transform: translateY(-2px);
   box-shadow: var(--shadow-elevated);
+}
+.bento-card:focus-within {
+  border-color: var(--ink);
+}
+.bento-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+.bento-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius);
+}
+.bento-live-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--paper);
+  background: var(--ink);
+  border: var(--guide-w) solid var(--ink);
+  border-radius: 999px;
+  padding: 0.2rem 0.62rem;
+  text-decoration: none;
+  transition: opacity 0.16s ease-out, transform 0.14s ease-out;
+}
+.bento-live-link:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
 }
 
 .role-row {
@@ -1107,10 +1143,16 @@ html[data-theme="contrast"] .hero-portrait {
 .pill-btn:active {
   transform: scale(0.98);
 }
-.pill-btn[aria-pressed="true"] {
+.pill-btn[aria-pressed="true"],
+.pill-btn-primary {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
+}
+.pill-btn-primary:hover {
+  background: var(--ink);
+  color: var(--paper);
+  opacity: 0.88;
 }
 
 /* ============================================================

@@ -90,6 +90,12 @@ test.describe("selenyel.com flagship verification", () => {
       await page.screenshot({ path: `${process.env.CAPTURE_DIR}/work-dark.png`, fullPage: false });
     }
 
+    // Verify homepage direct live link for Dioscorium Web
+    const homeLiveLink = page.locator('a[href="https://www.dioscorium.ai"]').first();
+    await expect(homeLiveLink).toBeVisible();
+    await expect(homeLiveLink).toHaveAttribute("target", "_blank");
+    await expect(homeLiveLink).toHaveAttribute("rel", "noreferrer");
+
     // Mobile 390px horizontal overflow check
     await page.setViewportSize({ width: 390, height: 844 });
     const overflow = await page.evaluate(
@@ -190,6 +196,10 @@ test.describe("selenyel.com flagship verification", () => {
     // Verify interactive Dioscorium reimagined clinical cockpit (10-module hue switcher + Cath Lab + SaMD sign-off)
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/work/dioscorium", { waitUntil: "networkidle" });
+    const caseLiveLink = page.getByRole("link", { name: /Visit dioscorium\.ai/i }).first();
+    await expect(caseLiveLink).toHaveAttribute("href", "https://www.dioscorium.ai");
+    await expect(caseLiveLink).toHaveAttribute("target", "_blank");
+    await expect(caseLiveLink).toHaveAttribute("rel", "noreferrer");
     await page.getByRole("button", { name: "Echo AI" }).click();
     await expect(page.getByText(/Echo AI: Echocardiography/i)).toBeVisible();
     await expect(page.locator('[data-vision-stage="true"]').first()).toHaveCSS(

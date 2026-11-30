@@ -89,12 +89,8 @@ export default function HomePage() {
 
           <div className="bento-grid" data-inspect-box="work-grid">
             {SHIPPED_PROJECTS.map((project) => (
-              <Link
-                key={project.slug}
-                href={`/work/${project.slug}`}
-                className="bento-card"
-              >
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem" }}>
+              <article key={project.slug} className="bento-card">
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", flexWrap: "wrap" }}>
                   <span className="tag" data-d={project.discipline}>
                     {project.discipline}
                   </span>
@@ -107,7 +103,9 @@ export default function HomePage() {
 
                 <div>
                   <h3 style={{ fontSize: "var(--step-1)", marginBottom: "0.4rem" }}>
-                    {project.title}
+                    <Link href={`/work/${project.slug}`} className="bento-card-link">
+                      {project.title}
+                    </Link>
                   </h3>
                   <p style={{ margin: 0, color: "var(--graphite)", fontSize: "var(--step--1)", lineHeight: 1.55 }}>
                     {project.tagline}
@@ -122,16 +120,35 @@ export default function HomePage() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
+                    gap: "0.5rem",
+                    flexWrap: "wrap",
                     fontSize: "0.82rem",
                     fontWeight: 500,
                   }}
                 >
                   <span>{project.role}</span>
-                  <span className="spec" style={{ color: "var(--ink)" }}>
-                    Read case study →
-                  </span>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap" }}>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="bento-live-link"
+                      >
+                        {project.liveUrlLabel ?? "Live"}{" "}
+                        <span aria-hidden="true">↗</span>
+                        <span className="sr-only">
+                          {" "}
+                          — open {project.shortTitle} live website in a new tab
+                        </span>
+                      </a>
+                    )}
+                    <span className="spec" style={{ color: "var(--ink)" }}>
+                      Read case study →
+                    </span>
+                  </div>
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         </div>
