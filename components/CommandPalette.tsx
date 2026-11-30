@@ -74,6 +74,7 @@ export function CommandPalette() {
       { id: "sec-flow", group: "Jump to Section", label: "Shift Simulator (Watch / Phone / Web)", hint: "#flow", keywords: "taps dsp watchos mobile", run: () => { setCmdOpen(false); router.push("/#flow"); } },
       { id: "sec-science", group: "Jump to Section", label: "Scientific UX & Measurement Lab", hint: "#scientific-ux", keywords: "lighthouse digital twins kpi adaptive", run: () => { setCmdOpen(false); router.push("/#scientific-ux"); } },
       { id: "sec-lab", group: "Jump to Section", label: "Interface Lab (Concept Studies)", hint: "#lab", keywords: "pos cashier game concept", run: () => { setCmdOpen(false); router.push("/#lab"); } },
+      { id: "sec-doodles", group: "Jump to Section", label: "Doodles Book (Sketchbook & Scratchpad)", hint: "#doodles", keywords: "doodles sketchbook draw canvas notes art", run: () => { setCmdOpen(false); router.push("/#doodles"); } },
       { id: "sec-exp", group: "Jump to Section", label: "Experience & Contact", hint: "#experience", keywords: "resume timeline education", run: () => { setCmdOpen(false); router.push("/#experience"); } },
     ];
 

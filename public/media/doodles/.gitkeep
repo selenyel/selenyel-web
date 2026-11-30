@@ -1,0 +1,2 @@
+# Drop scanned hand-drawn sketches or Procreate exports here (.webp / .png)
+# and reference them in data/doodles.ts via imageSrc: "/media/doodles/<filename>"

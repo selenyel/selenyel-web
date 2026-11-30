@@ -12,6 +12,7 @@ const SECTIONS = [
   { id: "flow", label: "Shift flow" },
   { id: "scientific-ux", label: "Scientific UX" },
   { id: "lab", label: "Interface lab" },
+  { id: "doodles", label: "Doodles book" },
   { id: "experience", label: "Experience" },
 ];
 

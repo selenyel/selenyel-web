@@ -18,6 +18,7 @@ import { TasteComparisonsLab } from "@/components/labs/TasteComparisonsLab";
 import { ShiftSimulator } from "@/components/labs/ShiftSimulator";
 import { ComponentStateSandbox } from "@/components/labs/ComponentStateSandbox";
 import { ScientificUxLab } from "@/components/labs/ScientificUxLab";
+import { DoodlesBook } from "@/components/labs/DoodlesBook";
 
 export default function HomePage() {
   return (
@@ -292,6 +293,29 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ===================== DOODLES BOOK ===================== */}
+      <section id="doodles" className="page-section">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <h2>Doodles book</h2>
+              <p className="spec" style={{ margin: "0.4rem 0 0" }}>
+                Margin sketches, geometry studies &amp; an open page to draw in · arrow keys flip spreads
+              </p>
+            </div>
+            <InspectTag token="DoodlesBook" detail="4 spreads · live HTML5 canvas" />
+          </div>
+
+          <p className="lede" style={{ marginBottom: "2rem" }}>
+            Before pixels or production tokens, most systems start as messy margin sketches—arc
+            geometry, crossed-out watch wireframes, and color-curve doodles. Flip through the
+            spreads or sketch directly on the blank page at the back.
+          </p>
+
+          <DoodlesBook />
         </div>
       </section>
 

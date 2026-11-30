@@ -77,6 +77,28 @@ test.describe("selenyel.com flagship verification", () => {
     const legacyScore = Number(await page.getByTestId("ux-health-score").textContent());
     expect(legacyScore).toBeLessThan(60);
 
+    // Check Doodles Book spread navigation & live interactive scratchpad canvas
+    const doodlesSection = page.locator("#doodles");
+    await doodlesSection.scrollIntoViewIfNeeded();
+    await expect(doodlesSection.getByRole("heading", { name: "Doodles book" })).toBeVisible();
+    if (process.env.CAPTURE_DIR) {
+      await page.screenshot({ path: `${process.env.CAPTURE_DIR}/doodles-book.png`, fullPage: false });
+    }
+    await doodlesSection.getByRole("tab", { name: /04 · Sketchpad/i }).click();
+    const doodleCanvas = doodlesSection.locator("canvas.doodle-canvas");
+    await expect(doodleCanvas).toBeVisible();
+    const box = await doodleCanvas.boundingBox();
+    expect(box).not.toBeNull();
+    if (box) {
+      await page.mouse.move(box.x + 40, box.y + 40);
+      await page.mouse.down();
+      await page.mouse.move(box.x + 140, box.y + 90);
+      await page.mouse.up();
+    }
+    await expect(doodlesSection.getByText("1 stroke")).toBeVisible();
+    await doodlesSection.getByRole("button", { name: "Undo" }).click();
+    await expect(doodlesSection.getByText("0 strokes")).toBeVisible();
+
     // Capture dark theme desktop view of work + labs
     await page.getByRole("button", { name: /Inspect/i }).click();
     await page
